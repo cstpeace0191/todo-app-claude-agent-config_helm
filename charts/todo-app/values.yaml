@@ -10,7 +10,7 @@ environment: ""
 
 image:
   # 태그(:xxx) 없이 이름만. App 저장소 promote job 의 env.IMAGE 와 같아야 한다
-  repository: ghcr.io/cstpeace0191/todo-lab
+  repository: ghcr.io/cstpeace0191/todo-gemini-agent-workflow
   # 반드시 커밋 SHA. envs/<env>/values.yaml 에서 덮어쓴다 (비어 있으면 렌더링 실패)
   tag: ""
   pullPolicy: IfNotPresent
@@ -22,8 +22,8 @@ replicaCount: 1               # SQLite 파일 DB → 파드 1개
 #   envs/prod : removeEnvs: "dev stg"      (공백으로 구분, 이미 없는 앱은 건너뜀)
 cleanup:
   removeEnvs: ""
-  appSetName: todo-helm                  # Hook 이 elements 를 고칠 ApplicationSet
-  appPrefix: todo-helm                   # 삭제할 Application 이름 = <appPrefix>-<env>
+  appSetName: todo-app-claude-agent-helm                  # Hook 이 elements 를 고칠 ApplicationSet
+  appPrefix: todo-app-claude-agent-helm                   # 삭제할 Application 이름 = <appPrefix>-<env>
   image: alpine/k8s:1.33.13               # kubectl + sh (클러스터 버전 1.33 에 맞춤)
 
 service:

@@ -22,7 +22,7 @@ spec:
             auto: false              # prod 는 수동 Sync (사람이 승인)
   template:
     metadata:
-      name: "todo-helm-{{.env}}"   # todo-helm-dev · todo-helm-stg · todo-helm-prod
+      name: "todo-app-claude-agent-helm-{{.env}}"   # todo-app-claude-agent-helm-dev · todo-app-claude-agent-helm-stg · todo-app-claude-agent-helm-prod
       finalizers:
         - resources-finalizer.argocd.argoproj.io   # Application 삭제 시 배포된 리소스까지 cascade 삭제
       labels:
@@ -31,7 +31,7 @@ spec:
     spec:
       project: todo
       source:
-        repoURL: https://github.com/cstpeace0191/todo-lab-config_helm.git
+        repoURL: https://github.com/cstpeace0191/todo-app-claude-agent-config_helm.git
         targetRevision: main
         path: charts/todo-app            # Helm 차트 (Argo CD 가 helm template 으로 렌더링)
         helm:
@@ -40,7 +40,7 @@ spec:
             - "../../envs/{{.env}}/values.yaml"   # 차트 기본값 위에 환경별 차이만 덮어씀
       destination:
         server: https://kubernetes.default.svc
-        namespace: "todo-{{.env}}"
+        namespace: "todo-app-claude-agent-{{.env}}"
       syncPolicy:
         syncOptions:
           - CreateNamespace=true
