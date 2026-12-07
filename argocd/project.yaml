@@ -4,7 +4,7 @@ metadata:
   name: todo
   namespace: argocd
 spec:
-  description: getting-started-todo-app-fastapi-claude (dev · stg · prod)
+  description: getting-started-todo-app-claude-agent (dev · stg · prod)
   sourceRepos:
     - https://github.com/cstpeace0191/todo-app-claude-agent-config_helm.git
     - https://github.com/cstpeace0191/todo-app-claude-agent-config_kustomize.git   # config 전환 중 이전 저장소 앱을 정리할 때도 허용해야 함
@@ -27,5 +27,5 @@ spec:
     - kind: allow
       schedule: "0 1 * * 1-5"      # 평일 10:00 KST(UTC 01:00)부터
       duration: 8h
-      applications: ["todo-*-prod"]   # todo-kustomize-prod · todo-helm-prod
+      applications: ["todo-*-prod"]   # todo-app-claude-agent-helm-prod 등 prod 앱
       manualSync: true

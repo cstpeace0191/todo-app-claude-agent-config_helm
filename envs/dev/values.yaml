@@ -1,4 +1,4 @@
-# todo-dev — 차트 기본값(charts/todo-app/values.yaml)과의 차이만 적는다
+# dev (네임스페이스 todo-app-claude-agent-dev) — 차트 기본값(charts/todo-app/values.yaml)과의 차이만 적는다
 environment: dev
 
 image:

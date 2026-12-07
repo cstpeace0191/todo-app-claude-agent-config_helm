@@ -11,7 +11,7 @@ spec:
     targetRevision: main
     path: argocd
     directory:
-      exclude: root-app.yaml
+      exclude: '{root-app.yaml,notifications-cm.yaml}'   # 알림 ConfigMap 은 선택 사항이라 직접 apply
   destination:
     server: https://kubernetes.default.svc
     namespace: argocd

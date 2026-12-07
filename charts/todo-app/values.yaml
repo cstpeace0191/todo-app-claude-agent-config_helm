@@ -22,8 +22,8 @@ replicaCount: 1               # SQLite 파일 DB → 파드 1개
 #   envs/prod : removeEnvs: "dev stg"      (공백으로 구분, 이미 없는 앱은 건너뜀)
 cleanup:
   removeEnvs: ""
-  appSetName: todo-app-claude-agent-helm                  # Hook 이 elements 를 고칠 ApplicationSet
-  appPrefix: todo-app-claude-agent-helm                   # 삭제할 Application 이름 = <appPrefix>-<env>
+  appSetName: todo-helm                      # Hook 이 elements 를 고칠 ApplicationSet
+  appPrefix: todo-app-claude-agent-helm      # 삭제할 Application 이름 = <appPrefix>-<env>
   image: alpine/k8s:1.33.13               # kubectl + sh (클러스터 버전 1.33 에 맞춤)
 
 service:
@@ -34,7 +34,7 @@ containerPort: 3000
 
 env:
   SQLITE_DB_LOCATION: /data/todo.db     # POSTGRES_HOST 가 없으면 SQLite 사용
-  AI_CLASSIFY_ENABLED: "false"          # ANTHROPIC_API_KEY Secret 을 연결하기 전까지 Claude 분류 끔
+  AI_CLASSIFY_ENABLED: "false"          # AI 인증(Gemini · Claude 키 Secret 등)을 연결하기 전까지 AI 에이전트 끔
 
 probe:
   path: /api/greeting

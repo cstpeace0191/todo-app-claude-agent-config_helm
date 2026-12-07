@@ -32,4 +32,4 @@ subjects:
     namespace: todo-app-claude-agent-stg
   - kind: ServiceAccount
     name: env-cleanup
-    namespace: todo-prod
+    namespace: todo-app-claude-agent-prod
